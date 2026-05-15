@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS Practice Tasks</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+    h3 { color: hsl(210, 29%, 24%); margin-top: 20px; }
+    pre { background: #03709c; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+<h2>JS Output</h2>
+<div id="output"></div>
+
+<script>
+let out = document.getElementById("output");
+
+function print(title, content) {
+  out.innerHTML += `<h3>${title}</h3><pre>${content}</pre>`;
+}
+
+// 1. Empty multidimensional array
+let emptyMatrix = [];
+print("1. Empty Array", JSON.stringify(emptyMatrix));
+
+// 2. Multidimensional array / matrix
+let matrix = [
+  [0,1,2,3],
+  [1,0,1,2],
+  [2,1,0,1]
+];
+let matrixStr = matrix.map(row => row.join(" ")).join("\n");
+print("2. Matrix", matrixStr);
+
+// 3. Counting 1 to 10
+let count = [];
+for (let i = 1; i <= 10; i++) count.push(i);
+print("3. Counting 1 to 10", count.join(", "));
+
+// 4. Multiplication table from user input
+let num = parseInt(prompt("Enter the number for multiplication table:"));
+let len = parseInt(prompt("Enter the length of the table:"));
+if (isNaN(num) || isNaN(len)) {
+  print("4. Multiplication Table", "Please enter valid numbers");
+} else {
+  let table = [];
+  for (let i = 1; i <= len; i++) {
+    table.push(`${num} x ${i} = ${num * i}`);
+  }
+  print("4. Multiplication Table", table.join("\n"));
+}
+
+// 5. Array print with index
+let arr = ["apple", "banana", "mango", "orange", "strawberry"];
+let arrList = arr.map((val, i) => `Element at Index ${i} is: ${val}`).join("\n");
+print("5. Array with Index", arrList);
+
+// 6. Counting, Reverse, Even, Odd, Series
+let counting = [];
+for (let i = 1; i <= 15; i++) counting.push(i);
+
+let reverse = [];
+for (let i = 10; i >= 1; i--) reverse.push(i);
+
+let even = [];
+for (let i = 0; i <= 20; i += 2) even.push(i);
+
+let odd = [];
+for (let i = 1; i <= 19; i += 2) odd.push(i);
+
+let series = [];
+for (let i = 2; i <= 20; i += 2) series.push(i + "k");
+
+print("6a. Counting 1-15", counting.join(", "));
+print("6b. Reverse 10-1", reverse.join(", "));
+print("6c. Even 0-20", even.join(", "));
+print("6d. Odd 1-19", odd.join(", "));
+print("6e. Series 2k-20k", series.join(", "));
+
+// 7. Search in bakery array
+let smitCourses = ["cake", "apple pie", "cookie", "chips", "patties"];
+let userInput = prompt("Welcome to ABC Bakery. What do you want to order?").toLowerCase().trim();
+let index = smitCourses.findIndex(item => item.toLowerCase() === userInput);
+
+if (index !== -1) {
+  print("7. Bakery Search", `Yes! "${userInput}" is available at index ${index}`);
+} else {
+  print("7. Bakery Search", `Sorry, "${userInput}" is not available`);
+}
+
+// 8. Largest number
+let A = [24, 53, 78, 12, 91];
+let largest = Math.max(...A);
+print("8. Largest Number", largest);
+
+// 9. Smallest number
+let smallest = Math.min(...A);
+print("9. Smallest Number", smallest);
+
+// 10. Multiples of 5 from 1 to 100
+let multiples = [];
+for (let i = 5; i <= 100; i += 5) multiples.push(i);
+print("10. Multiples of 5", multiples.join(", "));
+</script>
+</body>
+</html>
